@@ -1,4 +1,4 @@
-\documentclass[conference,twoside]{IEEEtran}
+\documentclass[conference]{IEEEtran}
 \usepackage[bahasa]{babel}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
@@ -122,7 +122,8 @@ Analisis kesenjangan dilakukan untuk membandingkan kondisi sistem saat ini denga
 \end{center}
 \end{table}
 
-\clearpage
+\newpage
+\newpage
 \subsection{Temuan Evaluasi Situs Eksisting}
 Evaluasi terhadap situs \url{https://dinarpus.banyumaskab.go.id/} menghasilkan temuan berikut:
 \begin{itemize}
@@ -181,20 +182,35 @@ Relasi antar entitas dinormalisasi hingga bentuk ketiga (3NF) untuk menghilangka
 \label{fig:erd}
 \end{figure}
 
+\newpage
 \subsection{Implementasi Antarmuka (Mockup)}
 Antarmuka diperbarui dengan fokus pada kemudahan penggunaan (\textit{usability}) bagi pengguna lama maupun baru. Contoh rancangan antarmuka ditunjukkan pada Gambar \ref{fig:mockup}.
 
-\begin{figure*}[htbp]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.3\textwidth]{mockup1.png}\hfill
-\includegraphics[width=0.3\textwidth]{mockup2.png}\hfill
-\includegraphics[width=0.3\textwidth]{mockup3.png}\\[4pt]
-\includegraphics[width=0.3\textwidth]{mockup4.png}\hfill
-\includegraphics[width=0.3\textwidth]{mockup5.png}\hfill
-\includegraphics[width=0.3\textwidth]{mockup6.png}
+\begin{minipage}{0.48\columnwidth}
+\includegraphics[width=\linewidth]{mockup1.png}
+\end{minipage}\hfill
+\begin{minipage}{0.48\columnwidth}
+\includegraphics[width=\linewidth]{mockup2.png}
+\end{minipage}
+
+\begin{minipage}{0.48\columnwidth}
+\includegraphics[width=\linewidth]{mockup3.png}
+\end{minipage}\hfill
+\begin{minipage}{0.48\columnwidth}
+\includegraphics[width=\linewidth]{mockup4.png}
+\end{minipage}
+
+\begin{minipage}{0.48\columnwidth}
+\includegraphics[width=\linewidth]{mockup5.png}
+\end{minipage}\hfill
+\begin{minipage}{0.48\columnwidth}
+\includegraphics[width=\linewidth]{mockup6.png}
+\end{minipage}
 \caption{Mockup antarmuka usulan (mockup1--mockup6)}
 \label{fig:mockup}
-\end{figure*}
+\end{figure}
 \begin{itemize}
     \item \textbf{Halaman Utama (OPAC)}: Menampilkan kolom pencarian besar di tengah layar, memudahkan pengguna awam untuk langsung mencari buku.
     \item \textbf{Dashboard Admin}: Menggunakan tata letak \textit{grid} dengan kartu informasi (\textit{info cards}) yang menampilkan ringkasan jumlah anggota, buku dipinjam, dan arsip baru.
@@ -281,6 +297,7 @@ Implementasi & Coding (Backend/Frontend) & & & \checkmark & \\
 \end{center}
 \end{table}
 
+\newpage
 \subsection{Skenario Pengujian}
 Pengujian fungsional dilakukan untuk memastikan sistem berjalan sesuai harapan. Tabel \ref{tab:testing} menunjukkan hasil pengujian \textit{Black Box} pada fitur-fitur kritis.
 
