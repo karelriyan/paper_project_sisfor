@@ -1,4 +1,4 @@
-\documentclass[conference]{IEEEtran}
+\documentclass[conference,twoside]{IEEEtran}
 \usepackage[bahasa]{babel}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
@@ -12,27 +12,30 @@
 \usepackage{float}
 \usepackage{longtable}
 
+\addto\captionsbahasa{%
+  \renewcommand{\abstractname}{Abstrak}%
+  \renewcommand{\IEEEkeywordsname}{Kata Kunci}%
+}
+
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 
 \begin{document}
 
-\title{Rancang Bangun Sistem Informasi Dinas Arsip dan Perpustakaan Daerah Kabupaten Banyumas Berbasis Web dengan Metode Waterfall}
+\title{Analisis dan Peningkatan Sistem Informasi Dinas Arsip dan Perpustakaan Daerah Kabupaten Banyumas Berbasis Web dengan Metode Waterfall}
 
-\author{\IEEEauthorblockN{Karel Tsalasatir Riyan\IEEEauthorrefmark{1}, Areza Noor Pratama\IEEEauthorrefmark{2}, Rinaldi Dasa Bahtiar\IEEEauthorrefmark{3}, Dzikry Naufal Permana\IEEEauthorrefmark{4}}
+\author{\IEEEauthorblockN{Karel Tsalasatir Riyan, Areza Noor Pratama, Rinaldi Dasa Bahtiar, Dzikry Naufal Permana}
 \IEEEauthorblockA{\textit{Jurusan Informatika} \\
 \textit{Universitas Jenderal Soedirman}\\
 Purwokerto, Indonesia \\
 Jalan Dr. Soeparno 41, Purwokerto, Kabupaten Banyumas, Jawa Tengah, 53123 \\
-Email: \IEEEauthorrefmark{1}leo89nardo@gmail.com,
-\IEEEauthorrefmark{2}leo89nardo@gmail.com,
-\IEEEauthorrefmark{3}leo89nardo@gmail.com}
+Email korespondensi: karel.riyan@mhs.unsoed.ac.id}
 }
 
 \maketitle
 
 \begin{abstract}
-Dinas Arsip dan Perpustakaan Kabupaten Banyumas memiliki peran strategis dalam pengelolaan arsip daerah sebagai memori kolektif serta penyediaan layanan literasi bagi masyarakat. Namun, proses operasional yang berjalan saat ini masih didominasi oleh prosedur manual, mulai dari pencatatan peminjaman buku, pengelolaan katalog, hingga pengarsipan dokumen penting. Hal ini mengakibatkan inefisiensi, risiko kehilangan data, dan keterbatasan akses informasi. Penelitian ini bertujuan untuk merancang bangun sebuah sistem informasi terintegrasi yang mampu mengatasi permasalahan tersebut melalui pendekatan \textit{Gap Analysis}. Metodologi pengembangan sistem yang digunakan adalah \textit{Waterfall}, yang dipilih karena karakteristiknya yang terstruktur dan sistematis, meliputi tahapan analisis kebutuhan, perancangan sistem, implementasi, dan pengujian. Hasil dari penelitian ini adalah sebuah sistem informasi berbasis web yang mencakup modul perpustakaan digital (OPAC), manajemen kearsipan elektronik, dan \textit{dashboard} eksekutif. Perancangan sistem didukung oleh pemodelan DFD dan ERD, serta rencana implementasi yang mencakup anggaran (budgeting) dan jadwal proyek (WBS). Pengujian menggunakan metode \textit{Black Box} menunjukkan bahwa sistem berfungsi sesuai spesifikasi kebutuhan. Implementasi sistem ini diharapkan dapat meningkatkan efisiensi operasional, keamanan data arsip, dan kualitas layanan publik di Kabupaten Banyumas.
+Website \url{https://dinarpus.banyumaskab.go.id/} telah menyediakan layanan daring, namun evaluasi menunjukkan masalah: menu PPID tidak berfungsi, penanganan error buruk (pesan mentah muncul ke pengguna), performa lambat (\textasciitilde4{,}4 detik respons server dengan tambahan 1 detik dari skrip eksternal), tampilan kurang modern, format gambar belum dioptimasi, dan mode gelap kurang nyaman. Penelitian ini menyusun analisis dan rencana peningkatan sistem berbasis \textit{Gap Analysis} untuk memetakan kondisi \textit{as-is} dan \textit{to-be}, lalu merancang perbaikan dengan model \textit{Waterfall} melalui tahap analisis, desain (DFD/ERD, antarmuka), implementasi, dan pengujian. Rekomendasi teknis meliputi penanganan error terpusat dengan pencatatan log, perbaikan UI/UX, penghapusan atau perbaikan skrip eksternal bermasalah, optimasi format gambar (WebP, \textit{lazy load}), serta optimasi query basis data yang diduga menjadi bottleneck setelah caching. Prototipe perbaikan diuji dengan \textit{Black Box} pada modul autentikasi, pencarian, sirkulasi, unggah arsip, dan pelaporan; seluruh skenario valid terhadap spesifikasi. Implementasi usulan diharapkan memperbaiki kecepatan, keandalan, dan kenyamanan layanan perpustakaan serta kearsipan bagi masyarakat Banyumas.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -40,13 +43,18 @@ Sistem Informasi, Perpustakaan Digital, E-Arsip, Waterfall, Gap Analysis, Banyum
 \end{IEEEkeywords}
 
 \section{Pendahuluan}
-Di era revolusi industri 4.0, transformasi digital menjadi sebuah keharusan bagi instansi pemerintah untuk meningkatkan kualitas layanan publik. Dinas Arsip dan Perpustakaan memiliki tanggung jawab ganda: menjaga kelestarian dokumen negara (arsip) dan menyediakan akses pengetahuan (perpustakaan) kepada masyarakat. Menurut Jogiyanto (2005), sistem informasi yang efektif adalah kunci untuk meningkatkan efisiensi operasional dan pengambilan keputusan dalam organisasi \cite{jogiyanto2005}.
+Transformasi digital menjadi keharusan bagi instansi pemerintah agar layanan publik lebih cepat, akurat, dan transparan. Dinas Arsip dan Perpustakaan memikul dua mandat sekaligus: menjaga kelestarian arsip serta menyediakan akses pengetahuan. Sistem informasi yang dirancang dengan baik terbukti meningkatkan efisiensi dan kualitas pengambilan keputusan \cite{jogiyanto2005}.
 
-Namun, kondisi di Dinas Arsip dan Perpustakaan Kabupaten Banyumas saat ini masih menghadapi tantangan signifikan. Proses bisnis utama seperti sirkulasi buku dan pengelolaan arsip dinamis masih dilakukan secara semi-manual. Sutabri (2012) menekankan bahwa ketergantungan pada proses manual meningkatkan risiko \textit{human error}, redundansi data, dan lambatnya penyajian informasi \cite{sutabri2012}. Selain itu, tuntutan masyarakat akan layanan yang cepat dan dapat diakses dari mana saja (\textit{ubiquitous access}) semakin mendesak seiring dengan meningkatnya penetrasi internet \cite{wijaya2023}.
+Di Kabupaten Banyumas, website layanan daring \url{https://dinarpus.banyumaskab.go.id/} sudah tersedia, namun proses sirkulasi buku, pengelolaan katalog, dan pencarian arsip masih banyak bergantung pada pencatatan manual di sisi operasional. Ketergantungan ini memperbesar risiko \textit{human error}, redundansi data, serta lambatnya penyajian informasi \cite{sutabri2012}. Di sisi lain, masyarakat menuntut layanan yang dapat diakses kapan saja dan dari mana saja seiring meningkatnya penetrasi internet \cite{wijaya2023}.
 
-Permasalahan utama yang diidentifikasi meliputi: (1) Sulitnya penelusuran kembali arsip fisik yang tersimpan di gudang; (2) Antrean layanan perpustakaan akibat pencatatan manual; dan (3) Belum adanya integrasi data antara layanan perpustakaan dan kearsipan. O'Brien dan Marakas (2013) menyatakan bahwa integrasi sistem informasi adalah solusi fundamental untuk memecahkan masalah silo data dalam organisasi \cite{obrien2013}.
+Permasalahan utama yang teridentifikasi di lapangan adalah (1) penelusuran arsip fisik yang memakan waktu, (2) antrean layanan perpustakaan karena pencatatan manual, dan (3) belum adanya integrasi data antar layanan meskipun situs daring telah tersedia. Selain itu, hasil pengujian pada situs eksisting menemukan: (a) menu PPID tidak berfungsi dan melempar pesan error mentah, (b) performa lambat dengan respons server \textasciitilde4{,}4 detik dan tambahan 1 detik akibat skrip eksternal gagal dimuat, (c) tampilan dan mode gelap kurang nyaman, serta (d) format gambar belum dioptimasi. Integrasi dan peningkatan sistem informasi diperlukan untuk memecahkan silo data, memperbaiki pengalaman pengguna, dan menyederhanakan proses \cite{obrien2013}.
 
-Oleh karena itu, penelitian ini mengusulkan pengembangan sistem informasi berbasis web yang komprehensif. Pendekatan \textit{Gap Analysis} digunakan untuk memetakan kesenjangan antara kondisi saat ini (\textit{as-is}) dan kondisi yang diharapkan (\textit{to-be}) \cite{kim2018}. Solusi yang ditawarkan tidak hanya berupa digitalisasi dokumen, tetapi juga rekayasa ulang proses bisnis untuk mencapai efisiensi maksimal.
+Penelitian ini bertujuan menyusun analisis dan rancang ulang sistem informasi terintegrasi berbasis web pada Dinas Arsip dan Perpustakaan Kabupaten Banyumas yang telah berjalan. Pendekatan \textit{Gap Analysis} digunakan untuk memetakan kondisi \textit{as-is} dan \textit{to-be}, sedangkan model \textit{Waterfall} dipilih karena kejelasan tahapannya pada proyek perbaikan dengan kebutuhan yang relatif stabil \cite{kim2018,sommerville2011}. Kontribusi utama penelitian ini adalah:
+\begin{enumerate}
+    \item Pemetaan kebutuhan dan celah layanan website eksisting melalui \textit{Gap Analysis} yang langsung diturunkan menjadi rekomendasi modul fungsional.
+    \item Perancangan arsitektur peningkatan sistem (DFD, ERD, dan rancangan antarmuka) yang mengintegrasikan OPAC, E-Arsip, dan \textit{dashboard} eksekutif.
+    \item Penyusunan rencana implementasi perbaikan berupa estimasi anggaran, jadwal proyek, serta validasi fungsi kunci melalui pengujian \textit{Black Box}.
+\end{enumerate}
 
 \section{Kajian Pustaka}
 
@@ -68,7 +76,7 @@ Penelitian ini mengikuti alur kerja model \textit{Waterfall} secara ketat untuk 
 \subsection{Analisis Kebutuhan (Requirement Analysis)}
 Tahap ini bertujuan untuk memahami domain permasalahan secara mendalam. Teknik pengumpulan data yang dilakukan meliputi:
 \begin{enumerate}
-    \item \textbf{Observasi}: Mengamati langsung alur kerja pelayanan di Dinas Arsip dan Perpustakaan Banyumas.
+    \item \textbf{Observasi}: Mengamati langsung alur kerja pelayanan di Dinas Arsip dan Perpustakaan Banyumas serta menilai pengalaman pengguna pada situs eksisting.
     \item \textbf{Wawancara}: Melakukan tanya jawab dengan Kepala Dinas, Kepala Bidang Kearsipan, dan Pustakawan untuk menggali kebutuhan fungsional \cite{dennis2012}.
     \item \textbf{Studi Pustaka}: Mempelajari regulasi kearsipan dan standar perpustakaan nasional.
 \end{enumerate}
@@ -82,10 +90,10 @@ Pada tahap ini, kebutuhan pengguna diterjemahkan ke dalam spesifikasi teknis.
 \end{itemize}
 
 \subsection{Implementasi (Implementation)}
-Sistem dibangun menggunakan bahasa pemrograman PHP 8.1 dengan framework Laravel 9. Basis data yang digunakan adalah MySQL 8.0. Untuk antarmuka pengguna, digunakan Bootstrap 5 agar responsif di berbagai perangkat \cite{whitten2007}.
+Perbaikan sistem direncanakan menggunakan bahasa pemrograman PHP 8.1 dengan framework Laravel 9 agar mudah diintegrasikan dengan modul eksisting. Basis data yang digunakan adalah MySQL 8.0. Untuk antarmuka pengguna, digunakan Bootstrap 5 agar responsif di berbagai perangkat \cite{whitten2007}.
 
 \subsection{Pengujian (Testing)}
-Pengujian dilakukan untuk memverifikasi bahwa sistem bebas dari kesalahan logika dan memenuhi kebutuhan fungsional. Metode yang digunakan adalah \textit{Black Box Testing}, yang berfokus pada input dan output tanpa melihat struktur kode internal \cite{nidhra2012}.
+Pengujian dilakukan pada prototipe hasil perancangan ulang untuk memverifikasi bahwa sistem bebas dari kesalahan logika dan memenuhi kebutuhan fungsional. Metode yang digunakan adalah \textit{Black Box Testing}, yang berfokus pada input dan output tanpa melihat struktur kode internal \cite{nidhra2012}. Skenario uji disusun untuk merepresentasikan modul inti: autentikasi, pencarian, sirkulasi, pengarsipan, dan pelaporan.
 
 \section{Hasil dan Pembahasan}
 
@@ -99,18 +107,43 @@ Analisis kesenjangan dilakukan untuk membandingkan kondisi sistem saat ini denga
 \hline
 \textbf{Kondisi Saat Ini (As-Is)} & \textbf{Kondisi Usulan (To-Be)} \\
 \hline
-\textbf{Pencatatan Manual}: Peminjaman buku dicatat dalam buku besar, menyebabkan antrean dan kesulitan rekapitulasi. & \textbf{Otomasi Sirkulasi}: Peminjaman menggunakan pemindai \textit{barcode}, mempercepat transaksi hingga 300\% dan data langsung terintegrasi. \\
+\textbf{Menu PPID Bermasalah}: Tautan tidak berfungsi, menampilkan pesan error mentah ke pengguna. & \textbf{PPID Berfungsi}: Endpoint diverifikasi, kontrol akses jelas, dan pesan error ramah pengguna serta tercatat di log. \\
 \hline
-\textbf{Arsip Fisik}: Pencarian arsip memakan waktu lama (rata-rata 15-30 menit) karena harus mencari di gudang. & \textbf{Arsip Digital}: Pencarian arsip melalui metadata dan pratinjau digital dapat dilakukan dalam hitungan detik (< 10 detik). \\
+\textbf{Error Handling Lemah}: Kesalahan aplikasi ditampilkan apa adanya; tidak ada pencatatan log terpusat. & \textbf{Error Handling Terpusat}: Kesalahan ditangani dengan \textit{friendly message}, direkam di log untuk pemantauan dan audit. \\
 \hline
-\textbf{Akses Terbatas}: Katalog buku hanya bisa dilihat di lokasi perpustakaan (kartu katalog). & \textbf{Akses Ubiquitous}: OPAC berbasis web memungkinkan masyarakat mengecek ketersediaan buku dari rumah melalui internet. \\
+\textbf{Performa Lambat}: Respons server rata-rata 4.4 detik dengan penundaan tambahan 1 detik karena skrip eksternal gagal dimuat. & \textbf{Performa Optimal}: Skrip eksternal diperbaiki/dihapus, query basis data dioptimasi, target waktu muat $<3$ detik dengan caching dan optimasi kueri. \\
 \hline
-\textbf{Pelaporan Lambat}: Laporan bulanan dibuat manual dengan merekap data dari berbagai buku catatan. & \textbf{Real-time Dashboard}: Laporan statistik pengunjung dan sirkulasi tersaji secara \textit{real-time} dalam bentuk grafik interaktif. \\
+\textbf{Aset Tidak Optimal}: Gambar masih JPG/JPEG tanpa \textit{lazy load}. & \textbf{Aset Teroptimasi}: Konversi ke WebP, kompresi, dan \textit{lazy load} untuk menurunkan ukuran dan mempercepat render. \\
+\hline
+\textbf{UI/UX Kurang Nyaman}: Mode gelap kontras rendah dan tampilan kurang modern. & \textbf{UI/UX Ditingkatkan}: Tema terang/gelap dengan kontras memadai, komponen antarmuka dimodernisasi untuk kenyamanan pengguna. \\
 \hline
 \end{tabular}
 \label{tab:gap_analysis}
 \end{center}
 \end{table}
+
+\clearpage
+\subsection{Temuan Evaluasi Situs Eksisting}
+Evaluasi terhadap situs \url{https://dinarpus.banyumaskab.go.id/} menghasilkan temuan berikut:
+\begin{itemize}
+    \item Menu PPID tidak berfungsi dan melempar pesan error mentah kepada pengguna.
+    \item Penanganan error belum terpusat; tidak ada pencatatan log yang layak.
+    \item Performa lambat: waktu respons server sekitar 4{,}4 detik, dengan penundaan tambahan 1 detik karena skrip eksternal gagal dimuat.
+    \item Tampilan antarmuka kurang modern dan mode gelap memiliki kontras rendah sehingga mengganggu kenyamanan.
+    \item Format gambar belum dioptimasi (masih JPG/JPEG), belum menerapkan \textit{lazy load}.
+    \item Navigasi terasa buffering dan indikasi bottleneck ada pada query basis data meski caching sudah diterapkan.
+\end{itemize}
+
+\subsection{Rekomendasi Perbaikan}
+Berdasarkan temuan, rekomendasi teknis yang diusulkan antara lain:
+\begin{itemize}
+    \item Terapkan penanganan error terpusat dengan penyimpanan log; tampilkan pesan ramah pengguna.
+    \item Perbaiki atau hapus skrip eksternal yang gagal dimuat agar tidak menambah latensi.
+    \item Optimasi performa dengan meninjau dan memperbaiki query basis data pada modul lambat; gunakan \textit{caching} selektif.
+    \item Tingkatkan UI/UX (tema terang/gelap dengan kontras memadai) dan modernisasi komponen antarmuka.
+    \item Optimasi aset statis: konversi gambar ke WebP, aktifkan \textit{lazy load}, dan kompresi yang sesuai.
+    \item Pastikan menu PPID berfungsi penuh (konten, tautan, dan kontrol akses) agar layanan informasi publik terpenuhi.
+\end{itemize}
 
 \subsection{Perancangan Sistem (DFD)}
 \subsubsection{Diagram Konteks}
@@ -123,11 +156,13 @@ Diagram konteks menggambarkan interaksi sistem dengan entitas eksternal. Sistem 
 
 \subsubsection{DFD Level 1}
 DFD Level 1 memecah sistem menjadi lima proses utama:
-1.  \textbf{Manajemen Keanggotaan}: Proses pendaftaran dan validasi data anggota.
-2.  \textbf{Manajemen Koleksi}: Proses inventarisasi buku dan arsip baru.
-3.  \textbf{Sirkulasi}: Proses peminjaman, pengembalian, dan perhitungan denda.
-4.  \textbf{Digitalisasi Arsip}: Proses pemindaian dan pengunggahan dokumen arsip.
-5.  \textbf{Pelaporan}: Proses agregasi data untuk laporan manajerial.
+\begin{enumerate}
+    \item \textbf{Manajemen Keanggotaan}: Proses pendaftaran dan validasi data anggota.
+    \item \textbf{Manajemen Koleksi}: Proses inventarisasi buku dan arsip baru.
+    \item \textbf{Sirkulasi}: Proses peminjaman, pengembalian, dan perhitungan denda.
+    \item \textbf{Digitalisasi Arsip}: Proses pemindaian dan pengunggahan dokumen arsip.
+    \item \textbf{Pelaporan}: Proses agregasi data untuk laporan manajerial.
+\end{enumerate}
 
 \subsection{Perancangan Basis Data (ERD)}
 Struktur basis data dirancang untuk menjamin integritas data. Entitas utama meliputi:
@@ -139,8 +174,27 @@ Struktur basis data dirancang untuk menjamin integritas data. Entitas utama meli
 \end{itemize}
 Relasi antar entitas dinormalisasi hingga bentuk ketiga (3NF) untuk menghilangkan redundansi \cite{connolly2015}.
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{ERD.jpg}
+\caption{Rancangan ERD sistem informasi Dinarpus Banyumas}
+\label{fig:erd}
+\end{figure}
+
 \subsection{Implementasi Antarmuka (Mockup)}
-Antarmuka dirancang dengan fokus pada kemudahan penggunaan (\textit{usability}).
+Antarmuka diperbarui dengan fokus pada kemudahan penggunaan (\textit{usability}) bagi pengguna lama maupun baru. Contoh rancangan antarmuka ditunjukkan pada Gambar \ref{fig:mockup}.
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.3\textwidth]{mockup1.png}\hfill
+\includegraphics[width=0.3\textwidth]{mockup2.png}\hfill
+\includegraphics[width=0.3\textwidth]{mockup3.png}\\[4pt]
+\includegraphics[width=0.3\textwidth]{mockup4.png}\hfill
+\includegraphics[width=0.3\textwidth]{mockup5.png}\hfill
+\includegraphics[width=0.3\textwidth]{mockup6.png}
+\caption{Mockup antarmuka usulan (mockup1--mockup6)}
+\label{fig:mockup}
+\end{figure*}
 \begin{itemize}
     \item \textbf{Halaman Utama (OPAC)}: Menampilkan kolom pencarian besar di tengah layar, memudahkan pengguna awam untuk langsung mencari buku.
     \item \textbf{Dashboard Admin}: Menggunakan tata letak \textit{grid} dengan kartu informasi (\textit{info cards}) yang menampilkan ringkasan jumlah anggota, buku dipinjam, dan arsip baru.
@@ -218,7 +272,9 @@ Implementasi & Coding (Backend/Frontend) & & & \checkmark & \\
 \multirow{2}{*}{Testing} & Black Box Testing & & & & \checkmark \\
  & User Acceptance Test (UAT) & & & & \checkmark \\
 \hline
-Deployment & Instalasi & Pelatihan & & & & \checkmark \\
+\multirow{2}{*}{Deployment} & Instalasi Sistem & & & & \checkmark \\
+\cline{2-6}
+ & Pelatihan Pengguna & & & & \checkmark \\
 \hline
 \end{tabular}
 \label{tab:wbs}
@@ -254,9 +310,9 @@ Cetak Laporan & Sistem menghasilkan file PDF laporan statistik bulanan. & \textb
 \subsection{Kesimpulan}
 Berdasarkan hasil penelitian dan pengembangan yang telah dilakukan, dapat disimpulkan bahwa:
 \begin{enumerate}
-    \item Sistem informasi berbasis web yang dirancang berhasil mengintegrasikan layanan perpustakaan dan kearsipan dalam satu platform terpadu, mengatasi masalah silo data.
-    \item Penerapan metode \textit{Waterfall} memastikan setiap tahapan pengembangan terdokumentasi dengan baik, menghasilkan sistem yang stabil dan sesuai spesifikasi.
-    \item Fitur OPAC dan E-Arsip secara signifikan meningkatkan efisiensi waktu pencarian informasi dan memperluas aksesibilitas layanan bagi masyarakat Banyumas.
+    \item Rancangan peningkatan sistem informasi berbasis web menyatukan layanan perpustakaan dan kearsipan pada platform eksisting sehingga masalah silo data dapat diatasi.
+    \item Penerapan metode \textit{Waterfall} pada tahap perbaikan memastikan setiap aktivitas terdokumentasi dan mudah ditelusuri sebelum diimplementasikan.
+    \item Rekomendasi teknis (perbaikan UI/UX, penanganan error terpusat, optimasi skrip/gambar/query) memitigasi temuan evaluasi seperti menu PPID yang gagal, performa lambat, dan tampilan kurang nyaman, sekaligus mempercepat temu balik informasi dan akses layanan.
 \end{enumerate}
 
 \subsection{Saran}
